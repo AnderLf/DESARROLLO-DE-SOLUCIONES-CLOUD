@@ -8,12 +8,14 @@ pipeline {
     stage('Deploy local') {
       steps { sh '/opt/venv/bin/python scripts/deploy_local.py' }
     }
-    stage('Smoke') {
-      steps {
-        sh '''URL=$(python3 -c 'import json;print(json.load(open("local-output.json"))["url_container"])')
-python3 scripts/smoke.py "$URL"'''
-      }
-    }
+    
+stage('Smoke') {
+  steps {
+    sh '''URL=$(python3 -c 'import json;print(json.load(open("local-output.json"))["url_container"])')
+python3 scripts/smoke_retos.py "$URL"'''
+  }
+}
+
   }
   post { success { archiveArtifacts artifacts: 'dist/function.zip', fingerprint: true } }
 }
