@@ -6,3 +6,17 @@ local-output.json
 dist/
 samconfig.toml
 .env
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Credenciales
+*.pem
+*.key
+.env
+
+# Terraform plan
+terraform/tfplan
